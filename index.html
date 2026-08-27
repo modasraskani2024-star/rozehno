@@ -1,0 +1,2717 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>روزنو - نسخه کامل</title>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;700;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js">
+    </script>
+    <style>
+        /* ============================================================
+           RESET & BASE - سبک طلوع آفتاب
+           ============================================================ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(160deg, #FFF8E7 0%, #FFE4C4 30%, #FFDAB9 60%, #FFE4B5 100%);
+            color: #2D1B00;
+            padding: 20px;
+            direction: rtl;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* ===== پس‌زمینه ===== */
+        .bubbles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        .bubble {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.15;
+            animation: floatBubble 15s ease-in-out infinite alternate;
+        }
+        .bubble:nth-child(1) {
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, #FFD700, #FF6B35);
+            top: -100px;
+            right: -100px;
+            animation-duration: 18s;
+        }
+        .bubble:nth-child(2) {
+            width: 350px;
+            height: 350px;
+            background: radial-gradient(circle, #FF6B35, #FF4081);
+            bottom: -80px;
+            left: -80px;
+            animation-duration: 14s;
+            animation-delay: 3s;
+        }
+        .bubble:nth-child(3) {
+            width: 250px;
+            height: 250px;
+            background: radial-gradient(circle, #FFD700, #F4A460);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation-duration: 20s;
+            animation-delay: 5s;
+        }
+        .bubble:nth-child(4) {
+            width: 180px;
+            height: 180px;
+            background: radial-gradient(circle, #FFB347, #FF8C00);
+            top: 20%;
+            right: 15%;
+            animation-duration: 12s;
+            animation-delay: 2s;
+        }
+        .bubble:nth-child(5) {
+            width: 220px;
+            height: 220px;
+            background: radial-gradient(circle, #FFDAB9, #FF6B35);
+            bottom: 30%;
+            right: 20%;
+            animation-duration: 16s;
+            animation-delay: 4s;
+        }
+
+        @keyframes floatBubble {
+            0% {
+                transform: translate(0, 0) scale(1);
+            }
+            33% {
+                transform: translate(30px, -40px) scale(1.05);
+            }
+            66% {
+                transform: translate(-20px, 20px) scale(0.95);
+            }
+            100% {
+                transform: translate(10px, -30px) scale(1.02);
+            }
+        }
+
+        .gold-particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        .gold-particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: #FFD700;
+            border-radius: 50%;
+            opacity: 0.2;
+            animation: twinkle 3s ease-in-out infinite alternate;
+        }
+        .gold-particle:nth-child(1) {
+            top: 10%;
+            left: 20%;
+            animation-delay: 0.5s;
+        }
+        .gold-particle:nth-child(2) {
+            top: 30%;
+            right: 10%;
+            animation-delay: 1s;
+        }
+        .gold-particle:nth-child(3) {
+            top: 60%;
+            left: 30%;
+            animation-delay: 1.5s;
+        }
+        .gold-particle:nth-child(4) {
+            top: 80%;
+            right: 25%;
+            animation-delay: 2s;
+        }
+        .gold-particle:nth-child(5) {
+            top: 45%;
+            left: 5%;
+            animation-delay: 2.5s;
+        }
+        .gold-particle:nth-child(6) {
+            top: 15%;
+            right: 40%;
+            animation-delay: 0.8s;
+        }
+        .gold-particle:nth-child(7) {
+            top: 70%;
+            left: 50%;
+            animation-delay: 1.8s;
+        }
+        .gold-particle:nth-child(8) {
+            top: 25%;
+            left: 70%;
+            animation-delay: 3s;
+        }
+
+        @keyframes twinkle {
+            0% {
+                opacity: 0.1;
+                transform: scale(0.8);
+            }
+            100% {
+                opacity: 0.4;
+                transform: scale(1.3);
+            }
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(255, 232, 199, 0.5);
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #FFD700, #FF6B35);
+            border-radius: 10px;
+        }
+
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ===== هدر ===== */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 28px;
+            background: rgba(255, 255, 255, 0.55);
+            backdrop-filter: blur(20px);
+            border-radius: 28px;
+            border: 2px solid rgba(255, 215, 0, 0.2);
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+            gap: 12px;
+            position: relative;
+            box-shadow: 0 8px 40px rgba(255, 107, 53, 0.08);
+        }
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            border-radius: 30px;
+            background: linear-gradient(135deg, #FFD700, #FF6B35, #FFB347, #FFD700);
+            background-size: 300% 300%;
+            z-index: -1;
+            animation: borderGlow 4s ease-in-out infinite;
+            opacity: 0.3;
+        }
+        @keyframes borderGlow {
+            0%,
+            100% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .logo-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, #FFD700, #FF6B35);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: #FFF;
+            box-shadow: 0 4px 20px rgba(255, 107, 53, 0.2);
+            animation: floatLogo 4s ease-in-out infinite;
+        }
+        @keyframes floatLogo {
+            0%,
+            100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-6px) rotate(3deg);
+            }
+        }
+        .logo-text h1 {
+            font-size: 26px;
+            font-weight: 900;
+            color: #2D1B00;
+        }
+        .logo-text h1 span {
+            color: #FF6B35;
+        }
+        .logo-text .slogan {
+            font-size: 12px;
+            color: #8B6B4A;
+            display: block;
+            font-weight: 400;
+            letter-spacing: 1px;
+        }
+
+        .developer-name {
+            font-size: 14px;
+            font-weight: 700;
+            color: #2D1B00;
+            background: rgba(255, 215, 0, 0.15);
+            padding: 6px 18px;
+            border-radius: 30px;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            transition: all 0.3s ease;
+            cursor: default;
+        }
+        .developer-name:hover {
+            background: rgba(255, 215, 0, 0.25);
+            transform: scale(1.04);
+        }
+        .developer-name i {
+            margin-left: 6px;
+            color: #FF6B35;
+        }
+
+        .clock-section {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+        .clock {
+            font-size: 24px;
+            font-weight: 700;
+            color: #2D1B00;
+            direction: ltr;
+            background: rgba(255, 215, 0, 0.08);
+            padding: 2px 14px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 215, 0, 0.1);
+        }
+        .date-display {
+            color: #8B6B4A;
+            font-size: 13px;
+        }
+
+        /* ===== تب‌های ناوبری ===== */
+        .tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(15px);
+            border-radius: 18px;
+            padding: 6px;
+            border: 1px solid rgba(255, 215, 0, 0.1);
+        }
+        .tab-btn {
+            padding: 10px 24px;
+            border: none;
+            border-radius: 14px;
+            background: transparent;
+            color: #8B6B4A;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Vazirmatn', sans-serif;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .tab-btn:hover {
+            background: rgba(255, 215, 0, 0.1);
+            color: #2D1B00;
+        }
+        .tab-btn.active {
+            background: linear-gradient(135deg, #FFD700, #FF6B35);
+            color: #FFF;
+            box-shadow: 0 4px 20px rgba(255, 107, 53, 0.2);
+        }
+        .tab-content {
+            display: none;
+            animation: fadeTab 0.4s ease;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        @keyframes fadeTab {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ===== آمار ===== */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 14px;
+            margin-bottom: 24px;
+        }
+        .stat-card {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(15px);
+            border-radius: 18px;
+            padding: 16px 18px;
+            border: 1px solid rgba(255, 215, 0, 0.12);
+            text-align: center;
+            transition: all 0.4s ease;
+            box-shadow: 0 4px 20px rgba(255, 107, 53, 0.04);
+        }
+        .stat-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(255, 215, 0, 0.25);
+            box-shadow: 0 8px 30px rgba(255, 107, 53, 0.08);
+        }
+        .stat-number {
+            font-size: 30px;
+            font-weight: 900;
+            background: linear-gradient(135deg, #FF6B35, #FFD700);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .stat-label {
+            font-size: 12px;
+            color: #8B6B4A;
+            margin-top: 3px;
+            font-weight: 600;
+        }
+        .stat-label i {
+            margin-left: 4px;
+            color: #FF6B35;
+        }
+
+        /* ===== کارت‌ها ===== */
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 22px;
+        }
+        @media (max-width: 1024px) {
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(20px);
+            border-radius: 22px;
+            padding: 24px;
+            border: 1px solid rgba(255, 215, 0, 0.1);
+            transition: all 0.4s ease;
+            box-shadow: 0 4px 30px rgba(255, 107, 53, 0.03);
+        }
+        .card:hover {
+            border-color: rgba(255, 215, 0, 0.18);
+            box-shadow: 0 8px 40px rgba(255, 107, 53, 0.05);
+        }
+        .card-title {
+            font-size: 18px;
+            font-weight: 800;
+            color: #2D1B00;
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .card-title i {
+            color: #FF6B35;
+            font-size: 20px;
+        }
+        .card-title .badge {
+            margin-right: auto;
+            font-size: 11px;
+            font-weight: 600;
+            color: #8B6B4A;
+            background: rgba(255, 215, 0, 0.12);
+            padding: 3px 12px;
+            border-radius: 20px;
+        }
+
+        /* ===== فرم ===== */
+        .add-task-form {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 20px;
+            padding: 18px;
+            background: rgba(255, 248, 231, 0.5);
+            border-radius: 16px;
+            border: 2px dashed rgba(255, 215, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+        .add-task-form:focus-within {
+            border-color: rgba(255, 107, 53, 0.3);
+            background: rgba(255, 248, 231, 0.7);
+        }
+        .add-task-form input,
+        .add-task-form select,
+        .add-task-form textarea {
+            background: rgba(255, 255, 255, 0.7);
+            border: 1px solid rgba(255, 215, 0, 0.15);
+            border-radius: 12px;
+            padding: 10px 14px;
+            color: #2D1B00;
+            font-size: 13px;
+            font-family: 'Vazirmatn', sans-serif;
+            transition: all 0.3s ease;
+        }
+        .add-task-form input::placeholder,
+        .add-task-form textarea::placeholder {
+            color: #B8956A;
+        }
+        .add-task-form input:focus,
+        .add-task-form select:focus,
+        .add-task-form textarea:focus {
+            outline: none;
+            border-color: #FF6B35;
+            box-shadow: 0 0 30px rgba(255, 107, 53, 0.05);
+            background: rgba(255, 255, 255, 0.9);
+        }
+        .add-task-form textarea {
+            resize: vertical;
+            min-height: 50px;
+        }
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        .form-row-3 {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 10px;
+        }
+        @media (max-width: 600px) {
+            .form-row,
+            .form-row-3 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .btn-add {
+            background: linear-gradient(135deg, #FFD700, #FF6B35);
+            color: #FFF;
+            border: none;
+            border-radius: 12px;
+            padding: 12px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-family: 'Vazirmatn', sans-serif;
+            box-shadow: 0 4px 25px rgba(255, 107, 53, 0.2);
+        }
+        .btn-add:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 40px rgba(255, 107, 53, 0.3);
+        }
+        .btn-add:active {
+            transform: scale(0.96);
+        }
+        .btn-add i {
+            font-size: 18px;
+        }
+
+        .btn-sm {
+            padding: 6px 14px;
+            font-size: 12px;
+            border-radius: 10px;
+            border: none;
+            cursor: pointer;
+            font-family: 'Vazirmatn', sans-serif;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        .btn-sm:hover {
+            transform: scale(1.04);
+        }
+        .btn-edit {
+            background: rgba(255, 215, 0, 0.15);
+            color: #F57F17;
+        }
+        .btn-edit:hover {
+            background: rgba(255, 215, 0, 0.25);
+        }
+        .btn-save {
+            background: linear-gradient(135deg, #4CAF50, #43A047);
+            color: #FFF;
+        }
+        .btn-save:hover {
+            box-shadow: 0 4px 20px rgba(76, 175, 80, 0.3);
+        }
+        .btn-cancel {
+            background: rgba(255, 0, 0, 0.08);
+            color: #C62828;
+        }
+        .btn-cancel:hover {
+            background: rgba(255, 0, 0, 0.15);
+        }
+        .btn-danger {
+            background: rgba(244, 67, 54, 0.12);
+            color: #C62828;
+        }
+        .btn-danger:hover {
+            background: rgba(244, 67, 54, 0.2);
+        }
+
+        /* ===== لیست تسک‌ها ===== */
+        .task-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            max-height: 500px;
+            overflow-y: auto;
+            padding-left: 4px;
+        }
+        .task-item {
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 14px;
+            padding: 14px 16px;
+            border-right: 4px solid #FFD700;
+            transition: all 0.4s ease;
+            cursor: pointer;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.02);
+        }
+        .task-item:hover {
+            transform: translateX(-4px);
+            border-color: #FF6B35;
+            box-shadow: 0 8px 30px rgba(255, 107, 53, 0.06);
+        }
+        .task-item.completed {
+            border-right-color: #4CAF50;
+            opacity: 0.6;
+        }
+        .task-item.completed .task-title {
+            text-decoration: line-through;
+            color: #8B6B4A;
+        }
+        .task-item.overdue {
+            border-right-color: #F44336;
+            background: rgba(244, 67, 54, 0.05);
+        }
+        .task-item.overdue .task-title {
+            color: #C62828;
+        }
+
+        .task-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 10px;
+        }
+        .task-left {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            flex: 1;
+        }
+        .task-check {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            border: 2px solid #D4B896;
+            background: transparent;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+        .task-check:hover {
+            border-color: #FF6B35;
+            transform: scale(1.1);
+        }
+        .task-check.done {
+            background: linear-gradient(135deg, #FFD700, #FF6B35);
+            border-color: #FF6B35;
+            animation: popCheck 0.4s ease;
+        }
+        @keyframes popCheck {
+            0% {
+                transform: scale(0.5);
+            }
+            60% {
+                transform: scale(1.2);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+        .task-check.done i {
+            color: white;
+            font-size: 11px;
+        }
+
+        .task-info {
+            flex: 1;
+        }
+        .task-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: #2D1B00;
+        }
+        .task-desc {
+            font-size: 12px;
+            color: #8B6B4A;
+            margin-top: 2px;
+        }
+        .task-meta {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 5px;
+            flex-wrap: wrap;
+        }
+        .task-tag {
+            font-size: 10px;
+            padding: 2px 12px;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+        .tag-personal {
+            background: rgba(156, 39, 176, 0.12);
+            color: #7B1FA2;
+        }
+        .tag-work {
+            background: rgba(33, 150, 243, 0.12);
+            color: #0D47A1;
+        }
+        .tag-health {
+            background: rgba(76, 175, 80, 0.12);
+            color: #1B5E20;
+        }
+        .tag-learning {
+            background: rgba(255, 193, 7, 0.15);
+            color: #F57F17;
+        }
+        .task-priority {
+            font-size: 10px;
+            padding: 2px 12px;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+        .priority-high {
+            background: rgba(244, 67, 54, 0.12);
+            color: #C62828;
+        }
+        .priority-medium {
+            background: rgba(255, 193, 7, 0.15);
+            color: #F57F17;
+        }
+        .priority-low {
+            background: rgba(76, 175, 80, 0.12);
+            color: #1B5E20;
+        }
+        .task-time {
+            font-size: 11px;
+            color: #B8956A;
+            display: flex;
+            align-items: center;
+            gap: 3px;
+        }
+        .task-actions {
+            display: flex;
+            gap: 4px;
+            flex-shrink: 0;
+        }
+        .task-actions button {
+            background: none;
+            border: none;
+            color: #D4B896;
+            cursor: pointer;
+            padding: 4px 6px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            font-size: 13px;
+        }
+        .task-actions button:hover {
+            color: #FF6B35;
+            background: rgba(255, 107, 53, 0.06);
+            transform: scale(1.1);
+        }
+        .task-actions .delete-btn:hover {
+            color: #F44336;
+            background: rgba(244, 67, 54, 0.06);
+        }
+
+        .task-progress {
+            margin-top: 10px;
+            height: 4px;
+            background: rgba(212, 184, 150, 0.2);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        .task-progress-bar {
+            height: 100%;
+            border-radius: 4px;
+            transition: width 0.6s ease;
+            background: linear-gradient(90deg, #FFD700, #FF6B35, #FF4081);
+            background-size: 200% 100%;
+            animation: shimmerProgress 2s ease-in-out infinite;
+        }
+        @keyframes shimmerProgress {
+            0%,
+            100% {
+                background-position: 0% 0%;
+            }
+            50% {
+                background-position: 100% 0%;
+            }
+        }
+
+        /* ===== ویرایش درون‌خطی ===== */
+        .edit-form {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            padding: 12px;
+            background: rgba(255, 248, 231, 0.6);
+            border-radius: 12px;
+            margin-top: 8px;
+        }
+        .edit-form input,
+        .edit-form select,
+        .edit-form textarea {
+            background: rgba(255, 255, 255, 0.8);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            border-radius: 10px;
+            padding: 8px 12px;
+            font-size: 13px;
+            font-family: 'Vazirmatn', sans-serif;
+            color: #2D1B00;
+        }
+        .edit-form input:focus,
+        .edit-form select:focus,
+        .edit-form textarea:focus {
+            outline: none;
+            border-color: #FF6B35;
+        }
+        .edit-form .edit-actions {
+            display: flex;
+            gap: 8px;
+            justify-content: flex-end;
+        }
+
+        /* ===== فیلترها ===== */
+        .filter-bar {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        .filter-bar input,
+        .filter-bar select {
+            background: rgba(255, 255, 255, 0.6);
+            border: 1px solid rgba(255, 215, 0, 0.12);
+            border-radius: 10px;
+            padding: 6px 12px;
+            font-size: 12px;
+            font-family: 'Vazirmatn', sans-serif;
+            color: #2D1B00;
+        }
+        .filter-bar input:focus,
+        .filter-bar select:focus {
+            outline: none;
+            border-color: #FF6B35;
+        }
+        .filter-bar input::placeholder {
+            color: #B8956A;
+        }
+
+        /* ===== نمودارها ===== */
+        .charts-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 16px;
+            margin-top: 16px;
+        }
+        @media (max-width: 1024px) {
+            .charts-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        @media (max-width: 600px) {
+            .charts-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        .chart-container {
+            background: rgba(255, 248, 231, 0.4);
+            border-radius: 14px;
+            padding: 14px;
+            border: 1px solid rgba(255, 215, 0, 0.06);
+            transition: all 0.3s ease;
+        }
+        .chart-container:hover {
+            border-color: rgba(255, 215, 0, 0.12);
+            background: rgba(255, 248, 231, 0.6);
+        }
+        .chart-container canvas {
+            width: 100% !important;
+            height: auto !important;
+            max-height: 170px;
+        }
+        .chart-label {
+            font-size: 12px;
+            color: #8B6B4A;
+            text-align: center;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        .chart-filter {
+            display: flex;
+            gap: 6px;
+            justify-content: center;
+            margin-top: 10px;
+            flex-wrap: wrap;
+        }
+        .chart-filter button {
+            padding: 3px 12px;
+            border: 1px solid rgba(255, 215, 0, 0.15);
+            border-radius: 20px;
+            background: transparent;
+            color: #8B6B4A;
+            font-size: 11px;
+            cursor: pointer;
+            font-family: 'Vazirmatn', sans-serif;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        .chart-filter button:hover {
+            background: rgba(255, 215, 0, 0.1);
+        }
+        .chart-filter button.active {
+            background: linear-gradient(135deg, #FFD700, #FF6B35);
+            color: #FFF;
+            border-color: #FF6B35;
+        }
+
+        /* ===== تایمر پومودورو ===== */
+        .pomodoro {
+            text-align: center;
+            padding: 20px;
+            background: rgba(255, 248, 231, 0.4);
+            border-radius: 16px;
+            border: 1px solid rgba(255, 215, 0, 0.08);
+        }
+        .pomodoro .timer {
+            font-size: 48px;
+            font-weight: 900;
+            color: #FF6B35;
+            font-variant-numeric: tabular-nums;
+            direction: ltr;
+        }
+        .pomodoro .controls {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 12px;
+            flex-wrap: wrap;
+        }
+        .pomodoro .controls button {
+            padding: 8px 24px;
+            border: none;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: 'Vazirmatn', sans-serif;
+            transition: all 0.3s ease;
+        }
+        .pomodoro .controls .start-btn {
+            background: linear-gradient(135deg, #4CAF50, #43A047);
+            color: #FFF;
+        }
+        .pomodoro .controls .start-btn:hover {
+            box-shadow: 0 4px 20px rgba(76, 175, 80, 0.3);
+        }
+        .pomodoro .controls .pause-btn {
+            background: linear-gradient(135deg, #FFD700, #FF6B35);
+            color: #FFF;
+        }
+        .pomodoro .controls .pause-btn:hover {
+            box-shadow: 0 4px 20px rgba(255, 107, 53, 0.3);
+        }
+        .pomodoro .controls .reset-btn {
+            background: rgba(244, 67, 54, 0.1);
+            color: #C62828;
+        }
+        .pomodoro .controls .reset-btn:hover {
+            background: rgba(244, 67, 54, 0.2);
+        }
+        .pomodoro .mode-label {
+            font-size: 14px;
+            color: #8B6B4A;
+            margin-top: 8px;
+        }
+
+        /* ===== گیمیفیکیشن ===== */
+        .gamification {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 12px;
+            margin-top: 16px;
+        }
+        .gamification .g-item {
+            background: rgba(255, 248, 231, 0.4);
+            border-radius: 14px;
+            padding: 14px;
+            text-align: center;
+            border: 1px solid rgba(255, 215, 0, 0.06);
+            transition: all 0.3s ease;
+        }
+        .gamification .g-item:hover {
+            border-color: rgba(255, 215, 0, 0.15);
+            transform: translateY(-2px);
+        }
+        .gamification .g-item .icon {
+            font-size: 28px;
+            margin-bottom: 4px;
+        }
+        .gamification .g-item .value {
+            font-size: 20px;
+            font-weight: 900;
+            color: #FF6B35;
+        }
+        .gamification .g-item .label {
+            font-size: 11px;
+            color: #8B6B4A;
+            font-weight: 600;
+        }
+
+        /* ===== مدال ===== */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(45, 27, 0, 0.4);
+            backdrop-filter: blur(8px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            animation: fadeModal 0.3s ease;
+        }
+        @keyframes fadeModal {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+        .modal-overlay.active {
+            display: flex;
+        }
+        .modal {
+            background: linear-gradient(160deg, #FFF8E7, #FFE4C4);
+            border-radius: 26px;
+            padding: 30px;
+            max-width: 520px;
+            width: 92%;
+            border: 2px solid rgba(255, 215, 0, 0.15);
+            animation: modalSlide 0.4s ease;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 80px rgba(45, 27, 0, 0.15);
+        }
+        @keyframes modalSlide {
+            from {
+                transform: scale(0.9) translateY(30px);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1) translateY(0);
+                opacity: 1;
+            }
+        }
+        .modal h2 {
+            color: #2D1B00;
+            margin-bottom: 16px;
+            font-size: 22px;
+            font-weight: 800;
+        }
+        .modal .close-modal {
+            float: left;
+            background: none;
+            border: none;
+            color: #B8956A;
+            font-size: 24px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .modal .close-modal:hover {
+            color: #FF6B35;
+            transform: rotate(90deg);
+        }
+        .subtask-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255, 215, 0, 0.06);
+        }
+        .subtask-item input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: #FF6B35;
+            cursor: pointer;
+        }
+        .subtask-item label {
+            font-size: 13px;
+            color: #2D1B00;
+            font-weight: 500;
+        }
+        .subtask-item.done label {
+            text-decoration: line-through;
+            color: #B8956A;
+        }
+        .subtask-add {
+            display: flex;
+            gap: 8px;
+            margin-top: 10px;
+        }
+        .subtask-add input {
+            flex: 1;
+            padding: 6px 12px;
+            border: 1px solid rgba(255, 215, 0, 0.15);
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.7);
+            font-family: 'Vazirmatn', sans-serif;
+        }
+        .subtask-add input:focus {
+            outline: none;
+            border-color: #FF6B35;
+        }
+        .subtask-add button {
+            padding: 6px 16px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #FFD700, #FF6B35);
+            color: #FFF;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: 'Vazirmatn', sans-serif;
+        }
+
+        /* ===== نوتیفیکیشن ===== */
+        .notification {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            background: linear-gradient(135deg, #FFF8E7, #FFE4C4);
+            border: 2px solid rgba(255, 215, 0, 0.2);
+            border-radius: 16px;
+            padding: 14px 24px;
+            color: #2D1B00;
+            box-shadow: 0 12px 50px rgba(45, 27, 0, 0.1);
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.5s ease;
+            z-index: 3000;
+            backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 600;
+        }
+        .notification.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        .notification i {
+            font-size: 22px;
+            color: #FF6B35;
+        }
+
+        /* ===== فوتر ===== */
+        .footer {
+            margin-top: 35px;
+            text-align: center;
+            padding: 22px;
+            border-top: 2px solid rgba(255, 215, 0, 0.08);
+            color: #B8956A;
+            font-size: 13px;
+        }
+        .footer strong {
+            color: #FF6B35;
+        }
+        .footer i {
+            color: #FF6B35;
+            margin: 0 4px;
+        }
+        .footer .heart {
+            color: #FF4081;
+            animation: heartBeat 1.5s ease-in-out infinite;
+            display: inline-block;
+        }
+        @keyframes heartBeat {
+            0%,
+            100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.2);
+            }
+        }
+
+        /* ===== Responsive ===== */
+        @media (max-width: 768px) {
+            body {
+                padding: 12px;
+            }
+            .header {
+                flex-direction: column;
+                text-align: center;
+                padding: 14px 18px;
+            }
+            .clock-section {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .logo-text h1 {
+                font-size: 22px;
+            }
+            .card {
+                padding: 16px;
+            }
+            .stat-number {
+                font-size: 24px;
+            }
+            .modal {
+                padding: 20px;
+            }
+            .clock {
+                font-size: 20px;
+                padding: 2px 10px;
+            }
+            .tabs {
+                justify-content: center;
+            }
+            .tab-btn {
+                padding: 6px 14px;
+                font-size: 12px;
+            }
+            .pomodoro .timer {
+                font-size: 36px;
+            }
+        }
+        @media (max-width: 400px) {
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 8px;
+            }
+            .stat-card {
+                padding: 12px 14px;
+            }
+            .stat-number {
+                font-size: 20px;
+            }
+        }
+
+        /* ===== حالت خالی ===== */
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: #B8956A;
+        }
+        .empty-state i {
+            font-size: 48px;
+            margin-bottom: 12px;
+            opacity: 0.2;
+            color: #FF6B35;
+        }
+        .empty-state p {
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        /* ===== Confetti ===== */
+        .confetti-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+            overflow: hidden;
+        }
+        .confetti-piece {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            animation: confettiFall linear forwards;
+        }
+        @keyframes confettiFall {
+            0% {
+                transform: translateY(-20px) rotate(0deg) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(110vh) rotate(720deg) scale(0.5);
+                opacity: 0;
+            }
+        }
+
+        /* ===== Back to Top ===== */
+        .back-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #FFD700, #FF6B35);
+            color: #FFF;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            box-shadow: 0 4px 25px rgba(255, 107, 53, 0.25);
+            transition: all 0.3s ease;
+            z-index: 100;
+            opacity: 0;
+            transform: scale(0);
+        }
+        .back-top.visible {
+            opacity: 1;
+            transform: scale(1);
+        }
+        .back-top:hover {
+            transform: scale(1.1) translateY(-4px);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ===== پس‌زمینه ===== -->
+    <div class="bubbles">
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+    </div>
+    <div class="gold-particles">
+        <div class="gold-particle"></div>
+        <div class="gold-particle"></div>
+        <div class="gold-particle"></div>
+        <div class="gold-particle"></div>
+        <div class="gold-particle"></div>
+        <div class="gold-particle"></div>
+        <div class="gold-particle"></div>
+        <div class="gold-particle"></div>
+    </div>
+
+    <div class="container" id="app">
+
+        <!-- ===== هدر ===== -->
+        <header class="header">
+            <div class="logo-section">
+                <div class="logo-icon"><i class="fas fa-sun"></i></div>
+                <div class="logo-text">
+                    <h1>روز<span>نو</span></h1>
+                    <span class="slogan">✨ هر روز یک شروع تازه</span>
+                </div>
+            </div>
+            <div class="developer-name"><i class="fas fa-code"></i> مدثر آسکانی</div>
+            <div class="clock-section">
+                <div class="date-display" id="dateDisplay"></div>
+                <div class="clock" id="clockDisplay">00:00:00</div>
+            </div>
+        </header>
+
+        <!-- ===== تب‌ها ===== -->
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="tab-tasks"><i class="fas fa-tasks"></i> تسک‌ها</button>
+            <button class="tab-btn" data-tab="tab-analytics"><i class="fas fa-chart-pie"></i> تحلیل</button>
+            <button class="tab-btn" data-tab="tab-pomodoro"><i class="fas fa-clock"></i> تمرکز</button>
+            <button class="tab-btn" data-tab="tab-gamification"><i class="fas fa-trophy"></i> دستاوردها</button>
+            <button class="tab-btn" data-tab="tab-settings"><i class="fas fa-cog"></i> تنظیمات</button>
+        </div>
+
+        <!-- ===== آمار ===== -->
+        <div class="stats-grid">
+            <div class="stat-card"><div class="stat-number" id="totalTasks">0</div><div class="stat-label"><i class="fas fa-list"></i> کل</div></div>
+            <div class="stat-card"><div class="stat-number" id="completedTasks">0</div><div class="stat-label"><i class="fas fa-check-circle"></i> انجام‌شده</div></div>
+            <div class="stat-card"><div class="stat-number" id="pendingTasks">0</div><div class="stat-label"><i class="fas fa-hourglass-half"></i> در انتظار</div></div>
+            <div class="stat-card"><div class="stat-number" id="progressPercent">0%</div><div class="stat-label"><i class="fas fa-rocket"></i> پیشرفت</div></div>
+            <div class="stat-card"><div class="stat-number" id="streakCount">0</div><div class="stat-label"><i class="fas fa-fire"></i> استریک</div></div>
+            <div class="stat-card"><div class="stat-number" id="totalPoints">0</div><div class="stat-label"><i class="fas fa-star"></i> امتیاز</div></div>
+        </div>
+
+        <!-- ===== تب: تسک‌ها ===== -->
+        <div id="tab-tasks" class="tab-content active">
+            <div class="main-grid">
+                <!-- ستون چپ: افزودن و لیست -->
+                <div class="card">
+                    <div class="card-title">
+                        <i class="fas fa-plus-circle"></i> افزودن تسک جدید
+                    </div>
+                    <div class="add-task-form" id="addForm">
+                        <input type="text" id="taskTitle" placeholder="📝 عنوان تسک..." />
+                        <textarea id="taskDesc" placeholder="📄 توضیحات (اختیاری)"></textarea>
+                        <div class="form-row-3">
+                            <select id="taskCategory">
+                                <option value="personal">👤 شخصی</option>
+                                <option value="work">💼 کاری</option>
+                                <option value="health">💪 سلامتی</option>
+                                <option value="learning">📚 یادگیری</option>
+                            </select>
+                            <select id="taskPriority">
+                                <option value="low">🟢 کم</option>
+                                <option value="medium">🟡 متوسط</option>
+                                <option value="high">🔴 فوری</option>
+                            </select>
+                            <select id="taskRepeat">
+                                <option value="none">🔁 بدون تکرار</option>
+                                <option value="daily">📅 روزانه</option>
+                                <option value="weekly">📅 هفتگی</option>
+                                <option value="monthly">📅 ماهانه</option>
+                            </select>
+                        </div>
+                        <input type="datetime-local" id="taskDue" />
+                        <button class="btn-add" onclick="addTask()"><i class="fas fa-plus"></i> افزودن تسک</button>
+                    </div>
+
+                    <div class="card-title" style="margin-top:10px;">
+                        <i class="fas fa-list"></i> لیست تسک‌ها
+                        <span class="badge" id="taskCount">۰</span>
+                    </div>
+
+                    <div class="filter-bar">
+                        <input type="text" id="searchInput" placeholder="🔍 جستجو..." oninput="renderAll()" />
+                        <select id="filterCategory" onchange="renderAll()">
+                            <option value="all">همه دسته‌ها</option>
+                            <option value="personal">شخصی</option>
+                            <option value="work">کاری</option>
+                            <option value="health">سلامتی</option>
+                            <option value="learning">یادگیری</option>
+                        </select>
+                        <select id="filterPriority" onchange="renderAll()">
+                            <option value="all">همه اولویت‌ها</option>
+                            <option value="low">کم</option>
+                            <option value="medium">متوسط</option>
+                            <option value="high">فوری</option>
+                        </select>
+                        <select id="filterStatus" onchange="renderAll()">
+                            <option value="all">همه وضعیت‌ها</option>
+                            <option value="pending">در انتظار</option>
+                            <option value="in-progress">در حال انجام</option>
+                            <option value="completed">انجام‌شده</option>
+                        </select>
+                        <button class="btn-sm btn-danger" onclick="clearCompleted()">🗑️ حذف انجام‌شده‌ها</button>
+                    </div>
+
+                    <div class="task-list" id="taskList"></div>
+                </div>
+
+                <!-- ستون راست: نمودارهای کوچک -->
+                <div class="card">
+                    <div class="card-title"><i class="fas fa-chart-simple"></i> نمای سریع</div>
+                    <div class="charts-grid" style="grid-template-columns:1fr 1fr;">
+                        <div class="chart-container"><div class="chart-label">وضعیت</div><canvas id="miniStatusChart"></canvas></div>
+                        <div class="chart-container"><div class="chart-label">دسته‌بندی</div><canvas id="miniCategoryChart"></canvas></div>
+                    </div>
+                    <div style="margin-top:16px;">
+                        <div class="chart-container"><div class="chart-label">روند هفتگی</div><canvas id="miniTrendChart"></canvas></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== تب: تحلیل ===== -->
+        <div id="tab-analytics" class="tab-content">
+            <div class="card">
+                <div class="card-title"><i class="fas fa-chart-pie"></i> داشبورد تحلیلی کامل</div>
+                <div class="chart-filter">
+                    <button class="active" data-range="today" onclick="setChartRange('today')">امروز</button>
+                    <button data-range="week" onclick="setChartRange('week')">هفته</button>
+                    <button data-range="month" onclick="setChartRange('month')">ماه</button>
+                    <button data-range="year" onclick="setChartRange('year')">سال</button>
+                    <button data-range="all" onclick="setChartRange('all')">همه</button>
+                </div>
+                <div class="charts-grid" style="grid-template-columns:1fr 1fr 1fr;">
+                    <div class="chart-container"><div class="chart-label">📊 وضعیت</div><canvas id="statusChart"></canvas></div>
+                    <div class="chart-container"><div class="chart-label">🏷️ دسته‌بندی</div><canvas id="categoryChart"></canvas></div>
+                    <div class="chart-container"><div class="chart-label">📈 روند هفتگی</div><canvas id="trendChart"></canvas></div>
+                    <div class="chart-container"><div class="chart-label">📊 میله‌ای دسته‌ها</div><canvas id="barChart"></canvas></div>
+                    <div class="chart-container"><div class="chart-label">🕸️ راداری تعادل</div><canvas id="radarChart"></canvas></div>
+                    <div class="chart-container"><div class="chart-label">📊 مساحتی ساعت‌ها</div><canvas id="areaChart"></canvas></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== تب: پومودورو ===== -->
+        <div id="tab-pomodoro" class="tab-content">
+            <div class="main-grid">
+                <div class="card">
+                    <div class="card-title"><i class="fas fa-clock"></i> تایمر تمرکز</div>
+                    <div class="pomodoro">
+                        <div class="timer" id="pomodoroTimer">25:00</div>
+                        <div class="mode-label" id="pomodoroMode">⏳ حالت کار</div>
+                        <div class="controls">
+                            <button class="start-btn" onclick="startPomodoro()"><i class="fas fa-play"></i> شروع</button>
+                            <button class="pause-btn" onclick="pausePomodoro()"><i class="fas fa-pause"></i> مکث</button>
+                            <button class="reset-btn" onclick="resetPomodoro()"><i class="fas fa-redo"></i> ریست</button>
+                        </div>
+                        <div style="margin-top:12px;">
+                            <span style="color:#8B6B4A;font-size:13px;">دوره‌های انجام‌شده: <strong id="pomodoroSessions">۰</strong></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-title"><i class="fas fa-lightbulb"></i> نکته‌ی تمرکز</div>
+                    <div style="padding:20px;background:rgba(255,248,231,0.4);border-radius:14px;text-align:center;color:#8B6B4A;line-height:2;">
+                        <p style="font-size:16px;">🧘 "تمرکز یعنی گفتن نه به هر چیز دیگری که به نظر مهم می‌رسد."</p>
+                        <p style="font-size:14px;margin-top:8px;">— برای بهترین نتیجه، هر ۲۵ دقیقه ۵ دقیقه استراحت کن.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== تب: گیمیفیکیشن ===== -->
+        <div id="tab-gamification" class="tab-content">
+            <div class="main-grid">
+                <div class="card">
+                    <div class="card-title"><i class="fas fa-trophy"></i> دستاوردهای من</div>
+                    <div class="gamification" id="achievementsList">
+                        <!-- توسط JS پر می‌شود -->
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-title"><i class="fas fa-medal"></i> مدال‌ها</div>
+                    <div class="gamification" id="medalsList">
+                        <!-- توسط JS پر می‌شود -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== تب: تنظیمات ===== -->
+        <div id="tab-settings" class="tab-content">
+            <div class="main-grid">
+                <div class="card">
+                    <div class="card-title"><i class="fas fa-database"></i> مدیریت داده</div>
+                    <div style="display:flex;flex-direction:column;gap:12px;">
+                        <button class="btn-add" onclick="exportData()" style="background:linear-gradient(135deg,#4CAF50,#43A047);">
+                            <i class="fas fa-download"></i> پشتیبان‌گیری (دانلود JSON)
+                        </button>
+                        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+                            <input type="file" id="importFile" accept=".json" style="display:none;" onchange="importData(event)" />
+                            <button class="btn-add" onclick="document.getElementById('importFile').click()" style="background:linear-gradient(135deg,#2196F3,#1976D2);">
+                                <i class="fas fa-upload"></i> بازیابی (آپلود JSON)
+                            </button>
+                        </div>
+                        <button class="btn-add" onclick="clearAllData()" style="background:linear-gradient(135deg,#F44336,#D32F2F);">
+                            <i class="fas fa-trash"></i> حذف تمام داده‌ها
+                        </button>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-title"><i class="fas fa-palette"></i> تنظیمات ظاهری</div>
+                    <div style="display:flex;flex-direction:column;gap:12px;">
+                        <div>
+                            <label style="color:#8B6B4A;font-weight:600;">تم:</label>
+                            <select id="themeSelect" onchange="changeTheme(this.value)" style="background:rgba(255,255,255,0.6);border:1px solid rgba(255,215,0,0.15);border-radius:10px;padding:8px 12px;font-family:'Vazirmatn',sans-serif;color:#2D1B00;width:100%;margin-top:4px;">
+                                <option value="sunrise">🌅 طلوع آفتاب</option>
+                                <option value="sunset">🌇 غروب آفتاب</option>
+                                <option value="ocean">🌊 اقیانوس</option>
+                                <option value="forest">🌲 جنگل</option>
+                                <option value="neon">💡 نئون</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label style="color:#8B6B4A;font-weight:600;">فونت:</label>
+                            <select id="fontSelect" onchange="changeFont(this.value)" style="background:rgba(255,255,255,0.6);border:1px solid rgba(255,215,0,0.15);border-radius:10px;padding:8px 12px;font-family:'Vazirmatn',sans-serif;color:#2D1B00;width:100%;margin-top:4px;">
+                                <option value="Vazirmatn">وزیرمتن</option>
+                                <option value="Yekan">یکان</option>
+                                <option value="Sahel">ساحل</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label style="color:#8B6B4A;font-weight:600;">اعلان‌ها:</label>
+                            <div style="display:flex;gap:12px;margin-top:4px;">
+                                <label><input type="checkbox" id="notifSound" checked onchange="saveSettings()" /> 🔔 صدا</label>
+                                <label><input type="checkbox" id="notifBrowser" checked onchange="saveSettings()" /> 🌐 مرورگر</label>
+                                <label><input type="checkbox" id="notifConfetti" checked onchange="saveSettings()" /> 🎊 کانفتی</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== فوتر ===== -->
+        <div class="footer">
+            <i class="fas fa-sun"></i> روزنو · هر روز یک شروع تازه · <strong>مدثر آسکانی</strong>
+            <span class="heart"><i class="fas fa-heart"></i></span>
+        </div>
+    </div>
+
+    <!-- ===== Back to Top ===== -->
+    <button class="back-top" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- ===== مدال ===== -->
+    <div class="modal-overlay" id="taskModal">
+        <div class="modal">
+            <button class="close-modal" onclick="closeModal()"><i class="fas fa-times"></i></button>
+            <h2 id="modalTitle">جزئیات تسک</h2>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <!-- ===== نوتیفیکیشن ===== -->
+    <div class="notification" id="notification">
+        <i class="fas fa-check-circle"></i>
+        <span id="notificationText">تسک انجام شد!</span>
+    </div>
+
+    <script>
+        // ============================================================
+        // DATA LAYER
+        // ============================================================
+        let tasks = [];
+        let taskIdCounter = 100;
+        let charts = {};
+        let chartRange = 'all';
+        let pomodoroInterval = null;
+        let pomodoroTime = 25 * 60;
+        let pomodoroRunning = false;
+        let pomodoroSessions = 0;
+        let pomodoroMode = 'work'; // work | break
+
+        // ============================================================
+        // DOM REFS
+        // ============================================================
+        const $ = id => document.getElementById(id);
+
+        // ============================================================
+        // INIT
+        // ============================================================
+        function init() {
+            loadFromStorage();
+            renderClock();
+            setInterval(renderClock, 1000);
+            initCharts();
+            renderAll();
+            setupTabs();
+            setupBackTop();
+            loadSettings();
+            updateAchievements();
+            updateMedals();
+        }
+
+        // ============================================================
+        // STORAGE
+        // ============================================================
+        function saveToStorage() {
+            try {
+                const data = { tasks, taskIdCounter, pomodoroSessions };
+                localStorage.setItem('rozno_data', JSON.stringify(data));
+            } catch (e) {}
+        }
+
+        function loadFromStorage() {
+            try {
+                const raw = localStorage.getItem('rozno_data');
+                if (raw) {
+                    const data = JSON.parse(raw);
+                    tasks = data.tasks || [];
+                    taskIdCounter = data.taskIdCounter || 100;
+                    pomodoroSessions = data.pomodoroSessions || 0;
+                    // تبدیل تاریخ‌های string به Date
+                    tasks.forEach(t => {
+                        t.dueDate = new Date(t.dueDate);
+                        t.createdAt = new Date(t.createdAt);
+                        if (t.completedAt) t.completedAt = new Date(t.completedAt);
+                    });
+                    return;
+                }
+            } catch (e) {}
+            // دیتای نمونه
+            initSampleData();
+        }
+
+        function initSampleData() {
+            const now = Date.now();
+            tasks = [{
+                id: '1',
+                title: '🎯 یادگیری Next.js',
+                description: 'مشاهده ویدئوهای آموزشی و پیاده‌سازی',
+                category: 'learning',
+                priority: 'high',
+                repeat: 'none',
+                dueDate: new Date(now + 86400000 * 2),
+                steps: [
+                    { id: 's1', text: 'مشاهده ویدئو ۱', done: true },
+                    { id: 's2', text: 'مشاهده ویدئو ۲', done: false },
+                    { id: 's3', text: 'پیاده‌سازی پروژه', done: false },
+                ],
+                status: 'in-progress',
+                createdAt: new Date(now - 86400000),
+                completedAt: null,
+            }, {
+                id: '2',
+                title: '🏃 تمرین ورزشی',
+                description: '۳۰ دقیقه دویدن و حرکات کششی',
+                category: 'health',
+                priority: 'medium',
+                repeat: 'daily',
+                dueDate: new Date(now + 3600000 * 6),
+                steps: [{ id: 's4', text: 'دویدن ۳۰ دقیقه', done: false }],
+                status: 'pending',
+                createdAt: new Date(now - 3600000 * 2),
+                completedAt: null,
+            }, {
+                id: '3',
+                title: '💼 گزارش کاری',
+                description: 'تکمیل گزارش ماهیانه',
+                category: 'work',
+                priority: 'high',
+                repeat: 'weekly',
+                dueDate: new Date(now + 86400000 * 3),
+                steps: [
+                    { id: 's5', text: 'جمع‌آوری داده‌ها', done: true },
+                    { id: 's6', text: 'تحلیل داده‌ها', done: true },
+                    { id: 's7', text: 'نوشتن گزارش', done: false },
+                ],
+                status: 'in-progress',
+                createdAt: new Date(now - 86400000 * 2),
+                completedAt: null,
+            }, {
+                id: '4',
+                title: '📖 خواندن کتاب',
+                description: '۳۰ صفحه مطالعه',
+                category: 'personal',
+                priority: 'low',
+                repeat: 'none',
+                dueDate: new Date(now + 86400000 * 5),
+                steps: [{ id: 's8', text: 'خواندن ۳۰ صفحه', done: false }],
+                status: 'pending',
+                createdAt: new Date(now - 3600000 * 5),
+                completedAt: null,
+            }];
+            taskIdCounter = 100;
+        }
+
+        // ============================================================
+        // HELPERS
+        // ============================================================
+        function generateId() { return (taskIdCounter++).toString(); }
+
+        function formatDate(d) {
+            return new Date(d).toLocaleDateString('fa-IR', {
+                weekday: 'short',
+                year: 'numeric',
+                month: 'short',
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+        }
+
+        function formatTime(d) {
+            return new Date(d).toLocaleTimeString('fa-IR', { hour: '2-digit', minute: '2-digit' });
+        }
+
+        function isTodayDate(d) {
+            const date = new Date(d);
+            const today = new Date();
+            return date.getDate() === today.getDate() &&
+                date.getMonth() === today.getMonth() &&
+                date.getFullYear() === today.getFullYear();
+        }
+
+        function isOverdue(d) {
+            return new Date(d) < new Date() && !isTodayDate(d);
+        }
+
+        function showNotification(text, isSuccess = true) {
+            const el = $('notification');
+            const txt = $('notificationText');
+            txt.textContent = text;
+            el.classList.add('show');
+            if ($('notifSound').checked && isSuccess) {
+                try {
+                    const audio = new Audio('data:audio/wav;base64,UklGRlAAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAABJRI5FAAAAAAD//w==');
+                    audio.volume = 0.3;
+                    audio.play();
+                } catch (e) {}
+            }
+            setTimeout(() => el.classList.remove('show'), 2800);
+        }
+
+        function showConfetti() {
+            if (!$('notifConfetti').checked) return;
+            const container = document.createElement('div');
+            container.className = 'confetti-container';
+            document.body.appendChild(container);
+            const colors = ['#FFD700', '#FF6B35', '#FF4081', '#4CAF50', '#2196F3', '#9C27B0', '#FFEB3B', '#FF5722'];
+            for (let i = 0; i < 80; i++) {
+                const piece = document.createElement('div');
+                piece.className = 'confetti-piece';
+                piece.style.left = Math.random() * 100 + '%';
+                piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+                piece.style.width = (Math.random() * 8 + 4) + 'px';
+                piece.style.height = (Math.random() * 8 + 4) + 'px';
+                piece.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+                piece.style.animationDuration = (Math.random() * 2 + 1.5) + 's';
+                piece.style.animationDelay = (Math.random() * 0.8) + 's';
+                container.appendChild(piece);
+            }
+            setTimeout(() => container.remove(), 3500);
+        }
+
+        // ============================================================
+        // CRUD OPERATIONS
+        // ============================================================
+        function addTask() {
+            const title = $('taskTitle').value.trim();
+            if (!title) { showNotification('لطفاً عنوان تسک را وارد کنید!', false); return; }
+
+            const task = {
+                id: generateId(),
+                title,
+                description: $('taskDesc').value.trim(),
+                category: $('taskCategory').value,
+                priority: $('taskPriority').value,
+                repeat: $('taskRepeat').value,
+                dueDate: $('taskDue').value ? new Date($('taskDue').value) : new Date(Date.now() + 86400000),
+                steps: [{ id: generateId(), text: 'مرحله اصلی', done: false }],
+                status: 'pending',
+                createdAt: new Date(),
+                completedAt: null,
+            };
+
+            tasks.unshift(task);
+            $('taskTitle').value = '';
+            $('taskDesc').value = '';
+            $('taskDue').value = '';
+            saveToStorage();
+            renderAll();
+            updateCharts();
+            showNotification('✨ تسک جدید اضافه شد!');
+            showConfetti();
+        }
+
+        function toggleTaskStatus(taskId) {
+            const task = tasks.find(t => t.id === taskId);
+            if (!task) return;
+            const allDone = task.steps.every(s => s.done);
+            if (allDone && task.status !== 'completed') {
+                task.status = 'completed';
+                task.completedAt = new Date();
+                saveToStorage();
+                renderAll();
+                updateCharts();
+                updateAchievements();
+                updateMedals();
+                showNotification('🎉 تسک انجام شد! آفرین!');
+                showConfetti();
+                return;
+            }
+            const mainStep = task.steps[0];
+            if (mainStep) {
+                mainStep.done = !mainStep.done;
+            }
+            const newAllDone = task.steps.every(s => s.done);
+            if (newAllDone) {
+                task.status = 'completed';
+                task.completedAt = new Date();
+                saveToStorage();
+                renderAll();
+                updateCharts();
+                updateAchievements();
+                updateMedals();
+                showNotification('🎉 تسک انجام شد! آفرین!');
+                showConfetti();
+            } else if (task.steps.some(s => s.done)) {
+                task.status = 'in-progress';
+                saveToStorage();
+                renderAll();
+                updateCharts();
+            } else {
+                task.status = 'pending';
+                saveToStorage();
+                renderAll();
+                updateCharts();
+            }
+        }
+
+        function toggleSubtask(taskId, stepId) {
+            const task = tasks.find(t => t.id === taskId);
+            if (!task) return;
+            const step = task.steps.find(s => s.id === stepId);
+            if (!step) return;
+            step.done = !step.done;
+            const allDone = task.steps.every(s => s.done);
+            if (allDone) {
+                task.status = 'completed';
+                task.completedAt = new Date();
+                saveToStorage();
+                renderAll();
+                updateCharts();
+                updateAchievements();
+                updateMedals();
+                showNotification('🎉 تمام مراحل انجام شد!');
+                showConfetti();
+            } else if (task.steps.some(s => s.done)) {
+                task.status = 'in-progress';
+                saveToStorage();
+                renderAll();
+                updateCharts();
+            } else {
+                task.status = 'pending';
+                saveToStorage();
+                renderAll();
+                updateCharts();
+            }
+        }
+
+        function addSubtask(taskId) {
+            const task = tasks.find(t => t.id === taskId);
+            if (!task) return;
+            const input = document.getElementById('subtaskInput');
+            const text = input.value.trim();
+            if (!text) { showNotification('متن مرحله را وارد کنید!', false); return; }
+            task.steps.push({ id: generateId(), text, done: false });
+            input.value = '';
+            saveToStorage();
+            openTaskModal(taskId);
+        }
+
+        function deleteTask(taskId) {
+            if (!confirm('آیا از حذف این تسک مطمئن هستید؟')) return;
+            tasks = tasks.filter(t => t.id !== taskId);
+            saveToStorage();
+            renderAll();
+            updateCharts();
+            updateAchievements();
+            updateMedals();
+            showNotification('🗑️ تسک حذف شد');
+        }
+
+        function deleteSubtask(taskId, stepId) {
+            const task = tasks.find(t => t.id === taskId);
+            if (!task) return;
+            task.steps = task.steps.filter(s => s.id !== stepId);
+            saveToStorage();
+            openTaskModal(taskId);
+        }
+
+        function editTask(taskId) {
+            const task = tasks.find(t => t.id === taskId);
+            if (!task) return;
+            // نمایش فرم ویرایش درون‌خطی
+            const item = document.querySelector(`.task-item[data-id="${taskId}"]`);
+            if (!item) return;
+            const info = item.querySelector('.task-info');
+            const actions = item.querySelector('.task-actions');
+            if (info.dataset.editing) {
+                // ذخیره
+                const title = info.querySelector('.edit-title').value;
+                const desc = info.querySelector('.edit-desc').value;
+                const category = info.querySelector('.edit-category').value;
+                const priority = info.querySelector('.edit-priority').value;
+                const due = info.querySelector('.edit-due').value;
+                if (title.trim()) {
+                    task.title = title.trim();
+                    task.description = desc.trim();
+                    task.category = category;
+                    task.priority = priority;
+                    task.dueDate = due ? new Date(due) : task.dueDate;
+                    saveToStorage();
+                    renderAll();
+                    updateCharts();
+                    showNotification('✅ تسک ویرایش شد!');
+                }
+                return;
+            }
+            // نمایش فرم ویرایش
+            info.dataset.editing = 'true';
+            const html = `
+                        <div class="edit-form">
+                            <input class="edit-title" value="${task.title}" />
+                            <textarea class="edit-desc">${task.description || ''}</textarea>
+                            <div class="form-row-3">
+                                <select class="edit-category">
+                                    <option value="personal" ${task.category==='personal'?'selected':''}>شخصی</option>
+                                    <option value="work" ${task.category==='work'?'selected':''}>کاری</option>
+                                    <option value="health" ${task.category==='health'?'selected':''}>سلامتی</option>
+                                    <option value="learning" ${task.category==='learning'?'selected':''}>یادگیری</option>
+                                </select>
+                                <select class="edit-priority">
+                                    <option value="low" ${task.priority==='low'?'selected':''}>کم</option>
+                                    <option value="medium" ${task.priority==='medium'?'selected':''}>متوسط</option>
+                                    <option value="high" ${task.priority==='high'?'selected':''}>فوری</option>
+                                </select>
+                                <input class="edit-due" type="datetime-local" value="${task.dueDate.toISOString().slice(0,16)}" />
+                            </div>
+                            <div class="edit-actions">
+                                <button class="btn-sm btn-save" onclick="editTask('${taskId}')">💾 ذخیره</button>
+                                <button class="btn-sm btn-cancel" onclick="renderAll()">❌ لغو</button>
+                            </div>
+                        </div>
+                    `;
+            info.innerHTML = html;
+            actions.style.display = 'none';
+        }
+
+        function clearCompleted() {
+            const completed = tasks.filter(t => t.status === 'completed');
+            if (completed.length === 0) { showNotification('هیچ تسک انجام‌شده‌ای وجود ندارد!', false); return; }
+            if (!confirm(`آیا ${completed.length} تسک انجام‌شده حذف شوند؟`)) return;
+            tasks = tasks.filter(t => t.status !== 'completed');
+            saveToStorage();
+            renderAll();
+            updateCharts();
+            updateAchievements();
+            updateMedals();
+            showNotification(`🗑️ ${completed.length} تسک انجام‌شده حذف شد`);
+        }
+
+        function clearAllData() {
+            if (!confirm('⚠️ تمام داده‌ها حذف خواهند شد! ادامه می‌دهید؟')) return;
+            tasks = [];
+            pomodoroSessions = 0;
+            saveToStorage();
+            renderAll();
+            updateCharts();
+            updateAchievements();
+            updateMedals();
+            showNotification('🗑️ تمام داده‌ها حذف شد');
+        }
+
+        // ============================================================
+        // MODAL
+        // ============================================================
+        function openTaskModal(taskId) {
+            const task = tasks.find(t => t.id === taskId);
+            if (!task) return;
+            $('modalTitle').textContent = task.title;
+            const body = $('modalBody');
+            const statusMap = {
+                'completed': '✅ انجام شده',
+                'in-progress': '⏳ در حال انجام',
+                'pending': '⏸️ در انتظار'
+            };
+            const statusColors = {
+                'completed': '#4CAF50',
+                'in-progress': '#FF6B35',
+                'pending': '#B8956A'
+            };
+            let html = `
+                        <p style="color:#8B6B4A;font-size:13px;margin-bottom:14px;">
+                            <i class="fas fa-calendar"></i> ${formatDate(task.dueDate)}
+                            ${task.repeat !== 'none' ? `<span style="margin-right:10px;"><i class="fas fa-repeat"></i> ${task.repeat}</span>` : ''}
+                            <span style="margin-right:10px;"><i class="fas fa-tag"></i> <span class="task-tag tag-${task.category}">${task.category}</span></span>
+                            <span style="margin-right:10px;"><i class="fas fa-flag"></i> <span class="task-priority priority-${task.priority}">${task.priority}</span></span>
+                        </p>
+                        ${task.description ? `<p style="color:#8B6B4A;font-size:13px;margin-bottom:12px;">📄 ${task.description}</p>` : ''}
+                        <div style="margin-top:14px;">
+                            <strong style="color:#FF6B35;">مراحل:</strong>
+                            <div style="margin-top:8px;">
+                    `;
+            task.steps.forEach(step => {
+                html += `
+                            <div class="subtask-item ${step.done ? 'done' : ''}">
+                                <input type="checkbox" ${step.done ? 'checked' : ''} 
+                                       onchange="toggleSubtask('${task.id}', '${step.id}')" />
+                                <label>${step.text}</label>
+                                <button style="margin-right:auto;background:none;border:none;color:#D4B896;cursor:pointer;font-size:12px;" 
+                                        onclick="deleteSubtask('${task.id}','${step.id}')">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </div>
+                        `;
+            });
+            html += `
+                            </div>
+                            <div class="subtask-add">
+                                <input id="subtaskInput" placeholder="➕ مرحله جدید..." />
+                                <button onclick="addSubtask('${task.id}')">افزودن</button>
+                            </div>
+                        </div>
+                        <div style="margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,215,0,0.08);display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+                            <span style="color:#8B6B4A;font-size:13px;">
+                                وضعیت: <strong style="color:${statusColors[task.status]}">${statusMap[task.status] || task.status}</strong>
+                            </span>
+                            <span style="color:#B8956A;font-size:12px;"><i class="far fa-clock"></i> ${formatTime(task.createdAt)}</span>
+                            <span style="margin-right:auto;display:flex;gap:6px;">
+                                <button class="btn-sm btn-edit" onclick="editTask('${task.id}');closeModal();">✏️ ویرایش</button>
+                                <button class="btn-sm btn-danger" onclick="deleteTask('${task.id}');closeModal();">🗑️</button>
+                            </span>
+                        </div>
+                    `;
+            body.innerHTML = html;
+            $('taskModal').classList.add('active');
+        }
+
+        function closeModal() {
+            $('taskModal').classList.remove('active');
+        }
+        $('taskModal').addEventListener('click', function(e) {
+            if (e.target === this) closeModal();
+        });
+
+        // ============================================================
+        // RENDER
+        // ============================================================
+        function renderTasks() {
+            const list = $('taskList');
+            const search = $('searchInput').value.toLowerCase().trim();
+            const catFilter = $('filterCategory').value;
+            const priFilter = $('filterPriority').value;
+            const statusFilter = $('filterStatus').value;
+
+            let filtered = tasks.filter(t => {
+                const matchSearch = t.title.toLowerCase().includes(search) || t.description.toLowerCase().includes(search);
+                const matchCat = catFilter === 'all' || t.category === catFilter;
+                const matchPri = priFilter === 'all' || t.priority === priFilter;
+                const matchStatus = statusFilter === 'all' || t.status === statusFilter;
+                return matchSearch && matchCat && matchPri && matchStatus;
+            });
+
+            if (filtered.length === 0) {
+                list.innerHTML = `
+                            <div class="empty-state">
+                                <i class="fas fa-inbox"></i>
+                                <p>هیچ تسکی یافت نشد</p>
+                            </div>
+                        `;
+                return;
+            }
+
+            list.innerHTML = filtered.map(task => {
+                const doneSteps = task.steps.filter(s => s.done).length;
+                const totalSteps = task.steps.length;
+                const progress = totalSteps > 0 ? (doneSteps / totalSteps) * 100 : 0;
+                const isCompleted = task.status === 'completed';
+                const overdue = isOverdue(task.dueDate) && !isCompleted;
+                const classes = `task-item ${isCompleted ? 'completed' : ''} ${overdue ? 'overdue' : ''}`;
+
+                return `
+                            <div class="${classes}" data-id="${task.id}" onclick="openTaskModal('${task.id}')">
+                                <div class="task-header">
+                                    <div class="task-left">
+                                        <div class="task-check ${isCompleted ? 'done' : ''}" 
+                                             onclick="event.stopPropagation(); toggleTaskStatus('${task.id}')">
+                                            ${isCompleted ? '<i class="fas fa-check"></i>' : ''}
+                                        </div>
+                                        <div class="task-info">
+                                            <div class="task-title">${task.title}</div>
+                                            ${task.description ? `<div class="task-desc">${task.description}</div>` : ''}
+                                            <div class="task-meta">
+                                                <span class="task-tag tag-${task.category}">${task.category}</span>
+                                                <span class="task-priority priority-${task.priority}">${task.priority}</span>
+                                                ${task.repeat !== 'none' ? `<span style="font-size:10px;color:#8B6B4A;">🔄 ${task.repeat}</span>` : ''}
+                                                <span class="task-time">
+                                                    <i class="far fa-calendar-alt"></i>
+                                                    ${isTodayDate(task.dueDate) ? 'امروز' : overdue ? '⏰ عقب‌افتاده' : formatDate(task.dueDate)}
+                                                </span>
+                                                <span class="task-time"><i class="fas fa-tasks"></i> ${doneSteps}/${totalSteps}</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="task-actions">
+                                        <button onclick="event.stopPropagation(); editTask('${task.id}')"><i class="fas fa-pen"></i></button>
+                                        <button class="delete-btn" onclick="event.stopPropagation(); deleteTask('${task.id}')"><i class="fas fa-trash"></i></button>
+                                    </div>
+                                </div>
+                                <div class="task-progress">
+                                    <div class="task-progress-bar" style="width:${progress}%;"></div>
+                                </div>
+                            </div>
+                        `;
+            }).join('');
+            $('taskCount').textContent = filtered.length + ' تسک';
+        }
+
+        function renderStats() {
+            const total = tasks.length;
+            const completed = tasks.filter(t => t.status === 'completed').length;
+            const pending = total - completed;
+            const percent = total > 0 ? Math.round((completed / total) * 100) : 0;
+
+            $('totalTasks').textContent = total;
+            $('completedTasks').textContent = completed;
+            $('pendingTasks').textContent = pending;
+            $('progressPercent').textContent = percent + '%';
+
+            // استریک
+            const streak = calculateStreak();
+            $('streakCount').textContent = streak;
+
+            // امتیاز
+            const points = tasks.filter(t => t.status === 'completed').length * 10 +
+                tasks.filter(t => t.priority === 'high' && t.status === 'completed').length * 5;
+            $('totalPoints').textContent = points;
+        }
+
+        function calculateStreak() {
+            const completedDates = tasks
+                .filter(t => t.status === 'completed' && t.completedAt)
+                .map(t => new Date(t.completedAt).toDateString());
+            const uniqueDates = [...new Set(completedDates)];
+            uniqueDates.sort((a, b) => new Date(b) - new Date(a));
+
+            let streak = 0;
+            const today = new Date().toDateString();
+            let checkDate = new Date();
+
+            for (let i = 0; i < uniqueDates.length; i++) {
+                const dateStr = checkDate.toDateString();
+                if (uniqueDates.includes(dateStr)) {
+                    streak++;
+                    checkDate.setDate(checkDate.getDate() - 1);
+                } else {
+                    break;
+                }
+            }
+            // اگر امروز تسک انجام شده نداشته باشیم، استریک از دیروز محاسبه می‌شود
+            if (!uniqueDates.includes(today)) {
+                return 0;
+            }
+            return streak;
+        }
+
+        function renderClock() {
+            const now = new Date();
+            $('clockDisplay').textContent = now.toLocaleTimeString('fa-IR', { hour12: false });
+            $('dateDisplay').textContent = now.toLocaleDateString('fa-IR', {
+                weekday: 'long',
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            });
+        }
+
+        function renderAll() {
+            renderTasks();
+            renderStats();
+            updateMiniCharts();
+        }
+
+        // ============================================================
+        // ACHIEVEMENTS & MEDALS
+        // ============================================================
+        function updateAchievements() {
+            const list = $('achievementsList');
+            const completed = tasks.filter(t => t.status === 'completed').length;
+            const total = tasks.length;
+            const streak = calculateStreak();
+
+            const achievements = [
+                { icon: '🌟', label: 'اولین تسک', done: completed >= 1 },
+                { icon: '🎯', label: '۱۰ تسک انجام شده', done: completed >= 10 },
+                { icon: '🏆', label: '۵۰ تسک انجام شده', done: completed >= 50 },
+                { icon: '👑', label: '۱۰۰ تسک انجام شده', done: completed >= 100 },
+                { icon: '🔥', label: 'استریک ۷ روزه', done: streak >= 7 },
+                { icon: '⚡', label: 'استریک ۳۰ روزه', done: streak >= 30 },
+                { icon: '📚', label: 'همه دسته‌ها', done: new Set(tasks.map(t => t.category)).size >= 4 },
+                { icon: '💪', label: 'تکمیل پروژه', done: tasks.some(t => t.status === 'completed' && t.priority === 'high') },
+            ];
+
+            list.innerHTML = achievements.map(a => `
+                        <div class="g-item" style="${a.done ? 'border-color:#FFD700;' : 'opacity:0.4;'}">
+                            <div class="icon">${a.icon}</div>
+                            <div class="value">${a.done ? '✅' : '⏳'}</div>
+                            <div class="label">${a.label}</div>
+                        </div>
+                    `).join('');
+        }
+
+        function updateMedals() {
+            const list = $('medalsList');
+            const completed = tasks.filter(t => t.status === 'completed').length;
+            const medals = [
+                { icon: '🥉', label: 'برنز', earned: completed >= 5 },
+                { icon: '🥈', label: 'نقره', earned: completed >= 20 },
+                { icon: '🥇', label: 'طلا', earned: completed >= 50 },
+                { icon: '💎', label: 'الماس', earned: completed >= 100 },
+                { icon: '👑', label: 'سلطان', earned: completed >= 200 },
+            ];
+            list.innerHTML = medals.map(m => `
+                        <div class="g-item" style="${m.earned ? 'border-color:#FFD700;' : 'opacity:0.3;'}">
+                            <div class="icon">${m.icon}</div>
+                            <div class="value">${m.earned ? '✅' : '🔒'}</div>
+                            <div class="label">${m.label}</div>
+                        </div>
+                    `).join('');
+        }
+
+        // ============================================================
+        // CHARTS
+        // ============================================================
+        function initCharts() {
+            // Mini Charts
+            const ctxMiniStatus = $('miniStatusChart').getContext('2d');
+            const ctxMiniCategory = $('miniCategoryChart').getContext('2d');
+            const ctxMiniTrend = $('miniTrendChart').getContext('2d');
+
+            // Full Charts
+            const ctxStatus = $('statusChart').getContext('2d');
+            const ctxCategory = $('categoryChart').getContext('2d');
+            const ctxTrend = $('trendChart').getContext('2d');
+            const ctxBar = $('barChart').getContext('2d');
+            const ctxRadar = $('radarChart').getContext('2d');
+            const ctxArea = $('areaChart').getContext('2d');
+
+            const colors = ['#4CAF50', '#FF6B35', '#D4B896'];
+            const catColors = ['#9C27B0', '#1E88E5', '#43A047', '#F9A825'];
+
+            charts.miniStatus = new Chart(ctxMiniStatus, {
+                type: 'doughnut',
+                data: { labels: ['انجام شده', 'در حال انجام', 'در انتظار'], datasets: [{ data: [0, 0, 0],
+                        backgroundColor: colors, borderWidth: 0 }] },
+                options: { responsive: true, plugins: { legend: { labels: { color: '#8B6B4A', font: { size: 9,
+                                family: 'Vazirmatn' } } } } }
+            });
+
+            charts.miniCategory = new Chart(ctxMiniCategory, {
+                type: 'pie',
+                data: { labels: ['شخصی', 'کاری', 'سلامتی', 'یادگیری'], datasets: [{ data: [0, 0, 0, 0],
+                        backgroundColor: catColors, borderWidth: 0 }] },
+                options: { responsive: true, plugins: { legend: { labels: { color: '#8B6B4A', font: { size: 9,
+                                family: 'Vazirmatn' } } } } }
+            });
+
+            charts.miniTrend = new Chart(ctxMiniTrend, {
+                type: 'line',
+                data: { labels: ['ش', 'ی', 'د', 'س', 'چ', 'پ', 'ج'], datasets: [{ label: 'انجام شده', data: [0, 0, 0,
+                            0, 0, 0, 0
+                        ], borderColor: '#FF6B35', backgroundColor: 'rgba(255,107,53,0.06)', fill: true,
+                        tension: 0.4, pointBackgroundColor: '#FFD700', pointBorderColor: '#FF6B35',
+                        pointBorderWidth: 2, pointRadius: 3 }] },
+                options: { responsive: true, plugins: { legend: { labels: { color: '#8B6B4A', font: { size: 9,
+                                family: 'Vazirmatn' } } } }, scales: { x: { ticks: { color: '#B8956A', font: {
+                                    size: 8 } }, grid: { color: 'rgba(139,107,74,0.05)' } }, y: { ticks: { color: '#B8956A',
+                                font: { size: 8 }, stepSize: 1 }, grid: { color: 'rgba(139,107,74,0.05)' },
+                            beginAtZero: true } } }
+            });
+
+            // Full Charts
+            charts.status = new Chart(ctxStatus, {
+                type: 'doughnut',
+                data: { labels: ['انجام شده', 'در حال انجام', 'در انتظار'], datasets: [{ data: [0, 0, 0],
+                        backgroundColor: colors, borderWidth: 0 }] },
+                options: { responsive: true, plugins: { legend: { labels: { color: '#8B6B4A', font: { size: 11,
+                                family: 'Vazirmatn' } } } } }
+            });
+
+            charts.category = new Chart(ctxCategory, {
+                type: 'pie',
+                data: { labels: ['شخصی', 'کاری', 'سلامتی', 'یادگیری'], datasets: [{ data: [0, 0, 0, 0],
+                        backgroundColor: catColors, borderWidth: 0 }] },
+                options: { responsive: true, plugins: { legend: { labels: { color: '#8B6B4A', font: { size: 11,
+                                family: 'Vazirmatn' } } } } }
+            });
+
+            charts.trend = new Chart(ctxTrend, {
+                type: 'line',
+                data: { labels: ['شنبه', 'یکشنبه', 'دوشنبه', 'سه‌شنبه', 'چهارشنبه', 'پنج‌شنبه', 'جمعه'], datasets: [{
+                        label: 'تسک‌های انجام شده',
+                        data: [0, 0, 0, 0, 0, 0, 0],
+                        borderColor: '#FF6B35',
+                        backgroundColor: 'rgba(255,107,53,0.06)',
+                        fill: true,
+                        tension: 0.4,
+                        pointBackgroundColor: '#FFD700',
+                        pointBorderColor: '#FF6B35',
+                        pointBorderWidth: 2,
+                        pointRadius: 4,
+                    }] },
+                options: { responsive: true, plugins: { legend: { labels: { color: '#8B6B4A', font: { size: 11,
+                                family: 'Vazirmatn' } } } }, scales: { x: { ticks: { color: '#B8956A', font: {
+                                    size: 10, family: 'Vazirmatn' } }, grid: { color: 'rgba(139,107,74,0.05)' } },
+                        y: { ticks: { color: '#B8956A', font: { size: 10, family: 'Vazirmatn' }, stepSize: 1 },
+                            grid: { color: 'rgba(139,107,74,0.05)' }, beginAtZero: true } } }
+            });
+
+            charts.bar = new Chart(ctxBar, {
+                type: 'bar',
+                data: { labels: ['شخصی', 'کاری', 'سلامتی', 'یادگیری'], datasets: [{ label: 'تعداد تسک‌ها',
+                        data: [0, 0, 0, 0], backgroundColor: catColors, borderRadius: 6, borderSkipped: false }] },
+                options: { responsive: true, plugins: { legend: { labels: { color: '#8B6B4A', font: { size: 10,
+                                family: 'Vazirmatn' } } } }, scales: { x: { ticks: { color: '#B8956A', font: {
+                                    size: 10, family: 'Vazirmatn' } }, grid: { color: 'rgba(139,107,74,0.05)' } },
+                        y: { ticks: { color: '#B8956A', font: { size: 10, family: 'Vazirmatn' }, stepSize: 1 },
+                            grid: { color: 'rgba(139,107,74,0.05)' }, beginAtZero: true } } }
+            });
+
+            charts.radar = new Chart(ctxRadar, {
+                type: 'radar',
+                data: { labels: ['شخصی', 'کاری', 'سلامتی', 'یادگیری', 'تعادل'], datasets: [{ label: 'توزیع تسک‌ها',
+                        data: [0, 0, 0, 0, 0], backgroundColor: 'rgba(255,107,53,0.1)',
+                        borderColor: '#FF6B35', pointBackgroundColor: '#FFD700', pointBorderColor: '#FF6B35',
+                        fill: true }] },
+                options: { responsive: true, plugins: { legend: { labels: { color: '#8B6B4A', font: { size: 10,
+                                family: 'Vazirmatn' } } } }, scales: { r: { ticks: { color: '#B8956A', font: {
+                                    size: 8, family: 'Vazirmatn' }, stepSize: 1 }, grid: { color: 'rgba(139,107,74,0.1)' },
+                        pointLabels: { color: '#8B6B4A', font: { size: 10, family: 'Vazirmatn' } } } } }
+            });
+
+            charts.area = new Chart(ctxArea, {
+                type: 'line',
+                data: { labels: ['۶-۸', '۸-۱۰', '۱۰-۱۲', '۱۲-۱۴', '۱۴-۱۶', '۱۶-۱۸', '۱۸-۲۰', '۲۰-۲۲'], datasets: [{
+                        label: 'تسک‌ها',
+                        data: [0, 0, 0, 0, 0, 0, 0, 0],
+                        borderColor: '#FF6B35',
+                        backgroundColor: 'rgba(255,107,53,0.08)',
+                        fill: true,
+                        tension: 0.4,
+                        pointBackgroundColor: '#FFD700',
+                    }] },
+                options: { responsive: true, plugins: { legend: { labels: { color: '#8B6B4A', font: { size: 10,
+                                family: 'Vazirmatn' } } } }, scales: { x: { ticks: { color: '#B8956A', font: {
+                                    size: 8, family: 'Vazirmatn' } }, grid: { color: 'rgba(139,107,74,0.05)' } },
+                        y: { ticks: { color: '#B8956A', font: { size: 8, family: 'Vazirmatn' }, stepSize: 1 },
+                            grid: { color: 'rgba(139,107,74,0.05)' }, beginAtZero: true } } }
+            });
+        }
+
+        function updateCharts() {
+            const completed = tasks.filter(t => t.status === 'completed').length;
+            const inProgress = tasks.filter(t => t.status === 'in-progress').length;
+            const pending = tasks.filter(t => t.status === 'pending').length;
+
+            const cats = { personal: 0, work: 0, health: 0, learning: 0 };
+            tasks.forEach(t => { if (t.category in cats) cats[t.category]++; });
+
+            // Update all charts
+            const chartsList = ['status', 'miniStatus'];
+            chartsList.forEach(key => {
+                if (charts[key]) {
+                    charts[key].data.datasets[0].data = [completed, inProgress, pending];
+                    charts[key].update();
+                }
+            });
+
+            const catData = [cats.personal, cats.work, cats.health, cats.learning];
+            const chartsCat = ['category', 'miniCategory', 'bar'];
+            chartsCat.forEach(key => {
+                if (charts[key]) {
+                    charts[key].data.datasets[0].data = catData;
+                    charts[key].update();
+                }
+            });
+
+            // Trend
+            const trendData = [0, 0, 0, 0, 0, 0, 0];
+            tasks.forEach(t => {
+                if (t.status === 'completed' && t.completedAt) {
+                    const day = new Date(t.completedAt).getDay();
+                    const iranDay = (day + 1) % 7;
+                    if (iranDay >= 0 && iranDay < 7) trendData[iranDay]++;
+                }
+            });
+            ['trend', 'miniTrend'].forEach(key => {
+                if (charts[key]) {
+                    charts[key].data.datasets[0].data = trendData;
+                    charts[key].update();
+                }
+            });
+
+            // Radar
+            if (charts.radar) {
+                const total = tasks.length || 1;
+                charts.radar.data.datasets[0].data = [
+                    (cats.personal / total) * 100,
+                    (cats.work / total) * 100,
+                    (cats.health / total) * 100,
+                    (cats.learning / total) * 100,
+                    50
+                ];
+                charts.radar.update();
+            }
+
+            // Area (توزیع ساعتی - شبیه‌سازی)
+            if (charts.area) {
+                const hours = [0, 0, 0, 0, 0, 0, 0, 0];
+                tasks.forEach(t => {
+                    if (t.status === 'completed') {
+                        const h = new Date(t.completedAt || t.createdAt).getHours();
+                        const idx = Math.floor((h - 6) / 2);
+                        if (idx >= 0 && idx < 8) hours[idx]++;
+                    }
+                });
+                charts.area.data.datasets[0].data = hours;
+                charts.area.update();
+            }
+        }
+
+        function updateMiniCharts() {
+            // فقط آپدیت مینی‌ها
+            const completed = tasks.filter(t => t.status === 'completed').length;
+            const inProgress = tasks.filter(t => t.status === 'in-progress').length;
+            const pending = tasks.filter(t => t.status === 'pending').length;
+            if (charts.miniStatus) {
+                charts.miniStatus.data.datasets[0].data = [completed, inProgress, pending];
+                charts.miniStatus.update();
+            }
+            const cats = { personal: 0, work: 0, health: 0, learning: 0 };
+            tasks.forEach(t => { if (t.category in cats) cats[t.category]++; });
+            if (charts.miniCategory) {
+                charts.miniCategory.data.datasets[0].data = [cats.personal, cats.work, cats.health, cats.learning];
+                charts.miniCategory.update();
+            }
+            const trendData = [0, 0, 0, 0, 0, 0, 0];
+            tasks.forEach(t => {
+                if (t.status === 'completed' && t.completedAt) {
+                    const day = new Date(t.completedAt).getDay();
+                    const iranDay = (day + 1) % 7;
+                    if (iranDay >= 0 && iranDay < 7) trendData[iranDay]++;
+                }
+            });
+            if (charts.miniTrend) {
+                charts.miniTrend.data.datasets[0].data = trendData;
+                charts.miniTrend.update();
+            }
+        }
+
+        function setChartRange(range) {
+            chartRange = range;
+            document.querySelectorAll('.chart-filter button').forEach(b => b.classList.remove('active'));
+            document.querySelector(`.chart-filter button[data-range="${range}"]`)?.classList.add('active');
+            // به‌روزرسانی نمودارها با فیلتر
+            updateCharts();
+        }
+
+        // ============================================================
+        // POMODORO
+        // ============================================================
+        function startPomodoro() {
+            if (pomodoroRunning) return;
+            pomodoroRunning = true;
+            pomodoroInterval = setInterval(() => {
+                pomodoroTime--;
+                updatePomodoroDisplay();
+                if (pomodoroTime <= 0) {
+                    clearInterval(pomodoroInterval);
+                    pomodoroRunning = false;
+                    if (pomodoroMode === 'work') {
+                        pomodoroSessions++;
+                        $('pomodoroSessions').textContent = pomodoroSessions;
+                        showNotification('🎉 دوره کار تمام شد! وقت استراحت!');
+                        showConfetti();
+                        pomodoroMode = 'break';
+                        pomodoroTime = 5 * 60;
+                        $('pomodoroMode').textContent = '☕ زمان استراحت';
+                    } else {
+                        pomodoroMode = 'work';
+                        pomodoroTime = 25 * 60;
+                        $('pomodoroMode').textContent = '⏳ حالت کار';
+                        showNotification('💪 استراحت تمام شد! برگرد به کار!');
+                    }
+                    updatePomodoroDisplay();
+                }
+            }, 1000);
+        }
+
+        function pausePomodoro() {
+            clearInterval(pomodoroInterval);
+            pomodoroRunning = false;
+        }
+
+        function resetPomodoro() {
+            clearInterval(pomodoroInterval);
+            pomodoroRunning = false;
+            pomodoroTime = 25 * 60;
+            pomodoroMode = 'work';
+            $('pomodoroMode').textContent = '⏳ حالت کار';
+            updatePomodoroDisplay();
+        }
+
+        function updatePomodoroDisplay() {
+            const mins = Math.floor(pomodoroTime / 60);
+            const secs = pomodoroTime % 60;
+            $('pomodoroTimer').textContent = `${String(mins).padStart(2,'0')}:${String(secs).padStart(2,'0')}`;
+        }
+
+        // ============================================================
+        // TABS
+        // ============================================================
+        function setupTabs() {
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                    $(this.dataset.tab).classList.add('active');
+                    // به‌روزرسانی نمودارها در تب تحلیل
+                    if (this.dataset.tab === 'tab-analytics') {
+                        setTimeout(() => updateCharts(), 100);
+                    }
+                });
+            });
+        }
+
+        // ============================================================
+        // SETTINGS
+        // ============================================================
+        function saveSettings() {
+            const settings = {
+                sound: $('notifSound').checked,
+                browser: $('notifBrowser').checked,
+                confetti: $('notifConfetti').checked,
+                theme: $('themeSelect').value,
+                font: $('fontSelect').value,
+            };
+            localStorage.setItem('rozno_settings', JSON.stringify(settings));
+        }
+
+        function loadSettings() {
+            try {
+                const raw = localStorage.getItem('rozno_settings');
+                if (raw) {
+                    const settings = JSON.parse(raw);
+                    if (settings.sound !== undefined) $('notifSound').checked = settings.sound;
+                    if (settings.browser !== undefined) $('notifBrowser').checked = settings.browser;
+                    if (settings.confetti !== undefined) $('notifConfetti').checked = settings.confetti;
+                    if (settings.theme) { $('themeSelect').value = settings.theme;
+                        changeTheme(settings.theme); }
+                    if (settings.font) { $('fontSelect').value = settings.font;
+                        changeFont(settings.font); }
+                }
+            } catch (e) {}
+            // ذخیره تغییرات
+            document.querySelectorAll('#notifSound, #notifBrowser, #notifConfetti, #themeSelect, #fontSelect')
+                .forEach(el => el.addEventListener('change', saveSettings));
+        }
+
+        function changeTheme(theme) {
+            const body = document.body;
+            const themes = {
+                sunrise: 'linear-gradient(160deg, #FFF8E7 0%, #FFE4C4 30%, #FFDAB9 60%, #FFE4B5 100%)',
+                sunset: 'linear-gradient(160deg, #1A0F00 0%, #4A1A00 30%, #6B2A00 60%, #3D1500 100%)',
+                ocean: 'linear-gradient(160deg, #E3F2FD 0%, #BBDEFB 30%, #90CAF9 60%, #64B5F6 100%)',
+                forest: 'linear-gradient(160deg, #E8F5E9 0%, #C8E6C9 30%, #A5D6A7 60%, #81C784 100%)',
+                neon: 'linear-gradient(160deg, #0A0A0F 0%, #1A0A20 30%, #2D1B3D 60%, #0A0A0F 100%)',
+            };
+            body.style.background = themes[theme] || themes.sunrise;
+            saveSettings();
+        }
+
+        function changeFont(font) {
+            document.body.style.fontFamily = `'${font}', 'Vazirmatn', sans-serif`;
+            saveSettings();
+        }
+
+        // ============================================================
+        // EXPORT / IMPORT
+        // ============================================================
+        function exportData() {
+            const data = { tasks, taskIdCounter, pomodoroSessions, exportedAt: new Date().toISOString() };
+            const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `rozno_backup_${new Date().toISOString().slice(0,10)}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showNotification('✅ پشتیبان‌گیری با موفقیت انجام شد!');
+        }
+
+        function importData(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const data = JSON.parse(e.target.result);
+                    if (data.tasks) {
+                        tasks = data.tasks;
+                        taskIdCounter = data.taskIdCounter || 100;
+                        if (data.pomodoroSessions !== undefined) pomodoroSessions = data.pomodoroSessions;
+                        // تبدیل تاریخ‌ها
+                        tasks.forEach(t => {
+                            t.dueDate = new Date(t.dueDate);
+                            t.createdAt = new Date(t.createdAt);
+                            if (t.completedAt) t.completedAt = new Date(t.completedAt);
+                        });
+                        saveToStorage();
+                        renderAll();
+                        updateCharts();
+                        updateAchievements();
+                        updateMedals();
+                        showNotification('✅ داده‌ها با موفقیت بازیابی شدند!');
+                    } else {
+                        showNotification('❌ فایل معتبر نیست!', false);
+                    }
+                } catch (err) {
+                    showNotification('❌ خطا در خواندن فایل!', false);
+                }
+            };
+            reader.readAsText(file);
+            event.target.value = '';
+        }
+
+        // ============================================================
+        // BACK TO TOP
+        // ============================================================
+        function setupBackTop() {
+            window.addEventListener('scroll', function() {
+                const btn = $('backTop');
+                if (window.scrollY > 300) {
+                    btn.classList.add('visible');
+                } else {
+                    btn.classList.remove('visible');
+                }
+            });
+        }
+
+        // ============================================================
+        // INIT
+        // ============================================================
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
